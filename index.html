@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08040f">
+<meta name="description" content="The Dream Architect — a surreal, animated world being built for Princess. A Princess Day experience from Piyush.">
+<title>The Dream Architect · A World for Princess</title>
+<link rel="icon" type="image/svg+xml" href="assets/illustrations/favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/chapters.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body data-scene="1" data-quality="high">
+
+<a class="skip-link" href="#scene-1">Skip to content</a>
+
+<canvas id="dream-canvas" class="dream-canvas" aria-hidden="true"></canvas>
+
+<div class="atmosphere" aria-hidden="true">
+  <div class="wash wash--violet"></div>
+  <div class="wash wash--blue"></div>
+  <div class="wash wash--blush"></div>
+  <div class="wash wash--champagne"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="world" aria-hidden="true">
+  <div class="world__layer world__layer--far">
+    <div class="orbit-ring orbit-ring--a"></div>
+    <div class="orbit-ring orbit-ring--b"></div>
+    <div class="monolith monolith--a"><span></span></div>
+    <div class="monolith monolith--b"><span></span></div>
+    <div class="monolith monolith--c"><span></span></div>
+  </div>
+  <div class="world__layer world__layer--mid">
+    <div class="island island--a"><i></i><b></b></div>
+    <div class="island island--b"><i></i><b></b></div>
+    <div class="archway"><span></span></div>
+  </div>
+  <div class="world__layer world__layer--near">
+    <div class="bridge"><span class="bridge__light"></span></div>
+    <div class="halo"></div>
+  </div>
+  <div class="world__floor"></div>
+</div>
+
+<header class="hud">
+  <div class="hud__brand">
+    <span class="hud__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" focusable="false">
+        <path d="M16 2 29 12 16 30 3 12Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 2v28M3 12h26" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/>
+      </svg>
+    </span>
+    <span class="hud__words">
+      <span class="hud__title">The Dream Architect</span>
+      <span class="hud__sub">a world for Princess</span>
+    </span>
+  </div>
+  <div class="hud__tools">
+    <button class="hud__btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Enable sound">
+      <span class="hud__icon" aria-hidden="true">
+        <svg class="icon-on" viewBox="0 0 24 24" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="hud__btn-text" data-sound-label>Sound off</span>
+    </button>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Journey progress">
+  <ol class="rail__list" id="rail-list"></ol>
+</nav>
+
+<main id="main" class="stage">
+
+  <!-- ══════════════ 01 · GENESIS ══════════════ -->
+  <section class="scene scene--genesis is-active" id="scene-1" data-scene="1" aria-labelledby="s1-title" tabindex="-1">
+    <div class="scene__bleed" aria-hidden="true">
+      <div class="orbit orbit--1"></div>
+      <div class="orbit orbit--2"></div>
+      <svg class="draft-lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <path class="draft-lines__p" d="M130 636C300 250 640 90 1100 214"/>
+        <path class="draft-lines__p" d="M78 262C420 690 760 640 1146 470"/>
+        <path class="draft-lines__p" d="M330 760C520 430 660 300 980 150"/>
+      </svg>
+      <span class="dust dust--a"></span>
+      <span class="dust dust--b"></span>
+      <span class="dust dust--c"></span>
+    </div>
+
+    <div class="scene__inner scene__inner--narrow scene__inner--center">
+      <div class="seed" data-parallax="22" aria-hidden="true">
+        <span class="seed__halo"></span>
+        <span class="seed__core"></span>
+        <span class="seed__ring seed__ring--a"></span>
+        <span class="seed__ring seed__ring--b"></span>
+        <span class="seed__arc seed__arc--a"></span>
+        <span class="seed__arc seed__arc--b"></span>
+        <span class="seed__spark seed__spark--a"></span>
+        <span class="seed__spark seed__spark--b"></span>
+        <span class="seed__spark seed__spark--c"></span>
+      </div>
+
+      <p class="eyebrow" data-reveal style="--d:420ms"><span class="eyebrow__dot"></span>Chapter I · Genesis</p>
+      <h1 class="display display--xl" id="s1-title" data-split data-reveal style="--d:680ms">Somewhere Between Dreams and Reality...</h1>
+      <p class="lede" data-reveal style="--d:1120ms">There is a little world waiting to be discovered. And this one was created especially for you, Princess.</p>
+      <div class="actions" data-reveal style="--d:1420ms">
+        <button class="cta" type="button" data-goto="2">
+          <span class="cta__label">Enter Your Dream World ✨</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+        <button class="linkbtn" type="button" id="resume-btn" hidden>Resume your journey <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 02 · THE INVITATION ══════════════ -->
+  <section class="scene scene--invitation" id="scene-2" data-scene="2" aria-labelledby="s2-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__inner scene__inner--split">
+      <div class="split__text">
+        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter II · The Invitation</p>
+        <h2 class="display display--md display--caps" id="s2-title" data-split data-reveal style="--d:140ms">AN INVITATION TO SOMETHING SPECIAL</h2>
+        <p class="lede" data-reveal style="--d:420ms">Not every world exists on a map. Some are created with care, imagination and a little bit of magic. You're invited to discover yours.</p>
+        <div class="actions" data-reveal style="--d:700ms">
+          <button class="cta" type="button" data-goto="3">
+            <span class="cta__label">Let's Discover It ♡</span>
+            <span class="cta__sheen" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="split__art" data-parallax="16" data-tilt>
+        <div class="invite" aria-hidden="true">
+          <span class="invite__aura"></span>
+          <div class="invite__card">
+            <span class="invite__edge invite__edge--tl"></span>
+            <span class="invite__edge invite__edge--tr"></span>
+            <span class="invite__edge invite__edge--bl"></span>
+            <span class="invite__edge invite__edge--br"></span>
+            <span class="invite__foil"></span>
+            <span class="invite__thread invite__thread--a"></span>
+            <span class="invite__thread invite__thread--b"></span>
+            <div class="invite__seal"><span>P</span></div>
+            <p class="invite__meta">An invitation<br><em>for Princess</em></p>
+            <p class="invite__date">XVIII · XI</p>
+            <div class="invite__diamond">
+              <svg viewBox="0 0 120 120" focusable="false">
+                <path d="M60 10 110 46 60 110 10 46Z" fill="none" stroke="currentColor" stroke-width=".9"/>
+                <path d="M60 10v100M10 46h100M35 28l25 82 25-82" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/>
+              </svg>
+            </div>
+          </div>
+          <span class="invite__shard invite__shard--a"></span>
+          <span class="invite__shard invite__shard--b"></span>
+          <span class="invite__shard invite__shard--c"></span>
+          <span class="invite__shard invite__shard--d"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 03 · YOUR LITTLE WORLD ══════════════ -->
+  <section class="scene scene--world" id="scene-3" data-scene="3" aria-labelledby="s3-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__inner">
+      <header class="scene__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter III · Habitable</p>
+        <h2 class="display display--lg" id="s3-title" data-split data-reveal style="--d:140ms">Welcome to Your Little World, Princess 💗</h2>
+        <p class="lede lede--wide" data-reveal style="--d:420ms">If I could create a whole world for someone, I'd make it for you. A place where your smile lights up every corner, your happiness matters more than anything, and every little moment feels like a fairytale.</p>
+      </header>
+
+      <div class="artifacts" id="artifacts">
+        <button class="artifact artifact--smile" type="button" data-artifact="smile" aria-expanded="false">
+          <span class="artifact__stage" aria-hidden="true">
+            <span class="glyph glyph--smile">
+              <span class="glyph__halo"></span>
+              <svg viewBox="0 0 220 220" focusable="false">
+                <path class="glyph__line" pathLength="1" d="M52 66a76 76 0 1 0 108 128A64 64 0 1 1 52 66Z"/>
+                <path class="glyph__line glyph__line--thin" pathLength="1" d="M30 40a104 104 0 0 1 156 8"/>
+                <circle class="glyph__dot" cx="186" cy="72" r="3.4"/>
+              </svg>
+            </span>
+          </span>
+          <span class="artifact__body">
+            <span class="artifact__index" aria-hidden="true">01</span>
+            <span class="artifact__label">YOUR SMILE</span>
+            <span class="artifact__reveal">
+              <span class="artifact__hint" aria-hidden="true">touch the light</span>
+              <span class="artifact__note">It can make an ordinary day feel beautiful.</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="artifact artifact--joy" type="button" data-artifact="happiness" aria-expanded="false">
+          <span class="artifact__stage" aria-hidden="true">
+            <span class="glyph glyph--orb">
+              <span class="orb">
+                <span class="orb__bloom"></span>
+                <span class="orb__core"></span>
+                <span class="orb__shine"></span>
+              </span>
+              <span class="orb__ring orb__ring--a"></span>
+              <span class="orb__ring orb__ring--b"></span>
+              <span class="orb__ring orb__ring--c"></span>
+              <span class="orb__mote orb__mote--a"></span>
+              <span class="orb__mote orb__mote--b"></span>
+              <span class="orb__mote orb__mote--c"></span>
+            </span>
+          </span>
+          <span class="artifact__body">
+            <span class="artifact__index" aria-hidden="true">02</span>
+            <span class="artifact__label">YOUR HAPPINESS</span>
+            <span class="artifact__reveal">
+              <span class="artifact__hint" aria-hidden="true">touch the light</span>
+              <span class="artifact__note">Your happiness will always be worth celebrating.</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="artifact artifact--presence" type="button" data-artifact="presence" aria-expanded="false">
+          <span class="artifact__stage" aria-hidden="true">
+            <span class="glyph glyph--presence">
+              <span class="presence__beam"></span>
+              <span class="presence__figure"></span>
+              <span class="presence__mirror"></span>
+              <span class="presence__ripple presence__ripple--a"></span>
+              <span class="presence__ripple presence__ripple--b"></span>
+              <span class="presence__ripple presence__ripple--c"></span>
+            </span>
+          </span>
+          <span class="artifact__body">
+            <span class="artifact__index" aria-hidden="true">03</span>
+            <span class="artifact__label">YOUR PRESENCE</span>
+            <span class="artifact__reveal">
+              <span class="artifact__hint" aria-hidden="true">touch the light</span>
+              <span class="artifact__note">You make ordinary little moments feel special.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="actions actions--center" data-reveal>
+        <button class="cta" type="button" data-goto="4">
+          <span class="cta__label">Explore Further ♡</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 04 · THE LETTER ══════════════ -->
+  <section class="scene scene--letter" id="scene-4" data-scene="4" aria-labelledby="s4-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__inner scene__inner--narrow">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter IV · Correspondence</p>
+      <h2 class="display display--md" id="s4-title" data-split data-reveal style="--d:150ms">A Little Letter from Your Biggest Admirer 💌</h2>
+
+      <article class="letter" id="letter" data-reveal style="--d:400ms">
+        <span class="letter__glow" aria-hidden="true"></span>
+        <span class="letter__fold letter__fold--tl" aria-hidden="true"></span>
+        <span class="letter__fold letter__fold--br" aria-hidden="true"></span>
+        <header class="letter__head">
+          <span class="letter__stamp" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false"><path d="M20 3 32 12 27 30H13L8 12Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 3v27M8 12h24" fill="none" stroke="currentColor" stroke-width=".6" opacity=".7"/></svg>
+          </span>
+          <span class="letter__meta">For Princess · written 18 November</span>
+        </header>
+
+        <div class="letter__body" id="letter-body">
+          <p class="letter__para" data-para>Dear Princess,</p>
+          <p class="letter__para" data-para>Maybe I cannot give you a real castle, a thousand diamonds, or a crown made of gold. But I hope I can give you something even more precious: genuine care, countless reasons to smile, someone who listens, and little moments that remind you how special you are.</p>
+          <p class="letter__para" data-para>You deserve kindness on difficult days, happiness in ordinary moments, and the freedom to always be yourself. Never forget that your dreams matter, your smile is precious, and you deserve a world filled with beautiful things.</p>
+          <p class="letter__para" data-para>So here's a little reminder, Princess: you are appreciated, you are wonderful, and you deserve to feel like royalty.</p>
+          <p class="letter__para letter__para--sign" data-para>With warm wishes,</p>
+          <p class="letter__para letter__para--signature" data-para>Piyush ♡</p>
+        </div>
+
+        <footer class="letter__foot">
+          <span class="letter__progress" aria-hidden="true"><i id="letter-progress"></i></span>
+          <button class="linkbtn" type="button" id="letter-skip">Skip animation <span aria-hidden="true">→</span></button>
+        </footer>
+      </article>
+
+      <div class="actions actions--center" data-reveal style="--d:560ms">
+        <button class="cta" type="button" data-goto="5">
+          <span class="cta__label">Continue ♡</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 05 · EIGHT LITTLE REASONS ══════════════ -->
+  <section class="scene scene--reasons" id="scene-5" data-scene="5" aria-labelledby="s5-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__bleed scene__bleed--constellation" aria-hidden="true">
+      <span class="constellation-line constellation-line--a"></span>
+      <span class="constellation-line constellation-line--b"></span>
+      <span class="constellation-line constellation-line--c"></span>
+    </div>
+
+    <div class="scene__inner">
+      <header class="scene__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter V · Eight Constellations</p>
+        <h2 class="display display--lg" id="s5-title" data-split data-reveal style="--d:140ms">Why You're So Special? 🌼</h2>
+        <p class="lede" data-reveal style="--d:380ms">Discover eight little things worth celebrating.</p>
+      </header>
+
+      <div class="field" id="reasons-field"></div>
+      <noscript><p class="lede">This constellation needs JavaScript switched on to light up.</p></noscript>
+
+      <div class="field__footer">
+        <p class="field__progress" id="reasons-progress"><span id="reasons-count">0</span><span class="field__of">/ 8</span> little things discovered</p>
+        <p class="completion" id="reasons-complete" hidden>Every little thing about you deserves to be celebrated. ♡</p>
+        <button class="cta" type="button" id="reasons-next" data-goto="6" disabled>
+          <span class="cta__label">Continue to Your Gift 🎁</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 06 · THE GIFT ══════════════ -->
+  <section class="scene scene--gift" id="scene-6" data-scene="6" aria-labelledby="s6-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__inner">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter VI · The Gift</p>
+      <h2 class="display display--md" id="s6-title" data-split data-reveal style="--d:130ms">Your Princess Day Gift Is Here! 🎁</h2>
+      <p class="lede lede--center" id="gift-sub" data-reveal style="--d:340ms">Ready to discover your little surprise?</p>
+
+      <div class="gift-cube-wrap" data-tilt>
+        <div class="gift-cube" id="gift-cube" aria-hidden="true">
+          <span class="gift-cube__core"></span>
+          <span class="gift-cube__shell gift-cube__shell--n"></span>
+          <span class="gift-cube__shell gift-cube__shell--s"></span>
+          <span class="gift-cube__shell gift-cube__shell--e"></span>
+          <span class="gift-cube__shell gift-cube__shell--w"></span>
+          <span class="gift-cube__ribbon gift-cube__ribbon--a"></span>
+          <span class="gift-cube__ribbon gift-cube__ribbon--b"></span>
+          <span class="gift-cube__sat gift-cube__sat--a"></span>
+          <span class="gift-cube__sat gift-cube__sat--b"></span>
+          <span class="gift-cube__sat gift-cube__sat--c"></span>
+        </div>
+        <span class="gift-cube__shadow" aria-hidden="true"></span>
+      </div>
+
+      <div class="actions actions--center">
+        <button class="cta cta--bright" type="button" id="gift-unwrap">
+          <span class="cta__label">Unwrap Your Gift ♡</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="gifts" id="gifts">
+        <article class="gift" data-gift="hug" hidden>
+          <div class="gift__art gift__art--hug" aria-hidden="true">
+            <span class="hug-heart"><i></i></span>
+            <span class="hug-ring"></span>
+            <span class="hug-ring hug-ring--b"></span>
+            <span class="hug-ring hug-ring--c"></span>
+          </div>
+          <h3 class="gift__title">A Virtual Hug</h3>
+          <p class="gift__text">Imagine the warmest hug, just for you.</p>
+        </article>
+
+        <article class="gift" data-gift="roses" hidden>
+          <div class="gift__art gift__art--roses" aria-hidden="true">
+            <svg viewBox="0 0 200 200" focusable="false">
+              <g class="rose">
+                <g class="rose__petals">
+                  <ellipse class="rose__petal" cx="100" cy="64" rx="26" ry="38"/>
+                  <ellipse class="rose__petal" cx="136" cy="92" rx="26" ry="38" transform="rotate(60 136 92)"/>
+                  <ellipse class="rose__petal" cx="130" cy="134" rx="26" ry="38" transform="rotate(120 130 134)"/>
+                  <ellipse class="rose__petal" cx="70" cy="134" rx="26" ry="38" transform="rotate(-120 70 134)"/>
+                  <ellipse class="rose__petal" cx="64" cy="92" rx="26" ry="38" transform="rotate(-60 64 92)"/>
+                </g>
+                <g class="rose__heart">
+                  <path d="M100 96c-16 0-26 12-26 24s10 22 26 22 26-10 26-22-10-24-26-24Z"/>
+                  <path class="rose__spiral" pathLength="1" d="M100 106c-8 0-13 6-13 13s5 12 13 12 15-6 15-14-7-15-16-15"/>
+                </g>
+              </g>
+              <g class="rose__stem">
+                <path pathLength="1" d="M100 142v48M100 168c-14 0-22 6-24 12 10 2 18-2 24-8M100 178c12-2 18 2 22 8-10 3-18 0-22-4"/>
+              </g>
+            </svg>
+            <span class="rose__petalfall rose__petalfall--a"></span>
+            <span class="rose__petalfall rose__petalfall--b"></span>
+            <span class="rose__petalfall rose__petalfall--c"></span>
+          </div>
+          <h3 class="gift__title">A Bouquet of Roses</h3>
+          <p class="gift__text">One rose for every little reason you make life more beautiful.</p>
+        </article>
+
+        <article class="gift" data-gift="promise" hidden>
+          <div class="gift__art gift__art--promise" aria-hidden="true">
+            <svg viewBox="0 0 200 200" focusable="false">
+              <g class="sigil">
+                <circle class="sigil__ring" cx="100" cy="100" r="66" pathLength="1"/>
+                <circle class="sigil__ring sigil__ring--inner" cx="100" cy="100" r="44" pathLength="1"/>
+                <path class="sigil__star" pathLength="1" d="M100 46 113 87 156 87 121 112 134 154 100 128 66 154 79 112 44 87 87 87Z"/>
+                <g class="sigil__ticks">
+                  <path pathLength="1" d="M100 24v10M100 166v10M24 100h10M166 100h10M46 46l7 7M154 154l-7-7M154 46l-7 7M46 154l7-7"/>
+                </g>
+              </g>
+            </svg>
+            <span class="sigil__aura"></span>
+          </div>
+          <h3 class="gift__title">A Royal Promise</h3>
+          <p class="gift__text">I'll always try to treat your feelings with care and respect.</p>
+        </article>
+      </div>
+
+      <div class="gift-note" id="gift-note" hidden>
+        <h3 class="gift-note__title">A Little Note for You 💌</h3>
+        <p class="gift-note__text">Happy Princess Day! I hope today feels as lovely as you make my ordinary days feel. You deserve every bit of this magic.</p>
+      </div>
+
+      <div class="actions actions--center" id="gift-actions" hidden>
+        <button class="cta" type="button" data-goto="7">
+          <span class="cta__label">One Last Thing, Princess... ♡</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 07 · THE PROMISE ══════════════ -->
+  <section class="scene scene--promise" id="scene-7" data-scene="7" aria-labelledby="s7-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__bleed" aria-hidden="true">
+      <span class="horizon"></span>
+      <span class="promise-halo"></span>
+      <span class="comet comet--a"></span>
+      <span class="comet comet--b"></span>
+      <span class="comet comet--c"></span>
+      <span class="ripple-wave ripple-wave--a"></span>
+      <span class="ripple-wave ripple-wave--b"></span>
+      <span class="mirror-lattice"></span>
+    </div>
+
+    <div class="scene__inner scene__inner--narrow scene__inner--center">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter VII · The Promise</p>
+      <h2 class="display display--md" id="s7-title" data-split data-reveal style="--d:140ms">My Promise to You, Princess 👑</h2>
+      <p class="lede" data-reveal style="--d:400ms">I can't promise that every day will be perfect, but I can promise to keep learning how to care for you better. I'll celebrate your happiness, respect your feelings, cheer for your dreams, and remind you that you never have to be perfect to be precious.</p>
+      <p class="lede lede--soft" data-reveal style="--d:560ms">You don't need a crown to be a princess. You already deserve to be treated with kindness, respect, and genuine love.</p>
+
+      <div class="promises" id="promises">
+        <button class="promise" type="button" data-promise="dreams" aria-pressed="false">
+          <span class="promise__keystone" aria-hidden="true"><i></i><b></b></span>
+          <span class="promise__label">I'll Cheer for Your Dreams</span>
+          <span class="promise__state" aria-hidden="true">activate</span>
+        </button>
+        <button class="promise" type="button" data-promise="feelings" aria-pressed="false">
+          <span class="promise__keystone" aria-hidden="true"><i></i><b></b></span>
+          <span class="promise__label">I'll Respect Your Feelings</span>
+          <span class="promise__state" aria-hidden="true">activate</span>
+        </button>
+        <button class="promise" type="button" data-promise="real" aria-pressed="false">
+          <span class="promise__keystone" aria-hidden="true"><i></i><b></b></span>
+          <span class="promise__label">I'll Celebrate the Real You</span>
+          <span class="promise__state" aria-hidden="true">activate</span>
+        </button>
+      </div>
+
+      <div class="actions actions--center">
+        <button class="cta" type="button" id="promise-next" data-goto="8" disabled>
+          <span class="cta__label">Open Your Final Surprise ✨</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+        <p class="actions__hint" id="promise-hint">Activate all three promises first</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 08 · CELEBRATION ══════════════ -->
+  <section class="scene scene--celebration" id="scene-8" data-scene="8" aria-labelledby="s8-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__bleed" aria-hidden="true">
+      <span class="celebration-rays"></span>
+      <span class="celebration-halo"></span>
+      <span class="celebration-arc celebration-arc--a"></span>
+      <span class="celebration-arc celebration-arc--b"></span>
+    </div>
+
+    <div class="scene__inner scene__inner--narrow scene__inner--center">
+      <p class="eyebrow eyebrow--bright" data-reveal><span class="eyebrow__dot"></span>Chapter VIII · Celebration</p>
+      <h2 class="display display--mega" id="s8-title" data-split data-reveal style="--d:120ms">HAPPY PRINCESS DAY!</h2>
+      <p class="subheading" data-reveal style="--d:340ms">My Princess! 👑</p>
+
+      <div class="celebration-letter">
+        <p class="celebration-letter__para" data-celeb>Today, the world celebrates Princess Day, but I hope you remember something special: you don't need a fairytale to be extraordinary.</p>
+        <p class="celebration-letter__para" data-celeb>You have your own magic, your own dreams, and your own beautiful story. I hope life gives you a million reasons to smile, endless courage to chase your dreams, and people who remind you how precious you are.</p>
+        <p class="celebration-letter__para" data-celeb>So here's your little reminder, Princess...</p>
+        <p class="celebration-letter__para celebration-letter__para--strong" data-celeb>Keep shining. Keep dreaming. Keep being beautifully YOU.</p>
+        <p class="celebration-letter__para celebration-letter__para--date" data-celeb>Happy Princess Day — 18 November!</p>
+      </div>
+
+      <div class="signature-wrap" data-reveal style="--d:200ms">
+        <p class="signature-label">With lots of love,</p>
+        <svg class="signature" viewBox="0 0 300 96" role="img" aria-label="Signature: Piyush">
+          <defs>
+            <linearGradient id="sig-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffd3e2"/>
+              <stop offset=".55" stop-color="#f2dfb4"/>
+              <stop offset="1" stop-color="#c9b6ff"/>
+            </linearGradient>
+            <clipPath id="sig-clip"><rect class="signature__clip" x="0" y="0" width="300" height="96"/></clipPath>
+          </defs>
+          <text x="12" y="62" fill="url(#sig-gradient)" clip-path="url(#sig-clip)" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="50">Piyush</text>
+          <path class="signature__rule" pathLength="1" d="M10 78c58 9 132 8 210-5"/>
+          <text class="signature__heart" x="236" y="74" fill="url(#sig-gradient)" font-size="26">♡</text>
+        </svg>
+      </div>
+
+      <div class="actions actions--center" data-reveal style="--d:460ms">
+        <button class="cta cta--bright" type="button" data-goto="9">
+          <span class="cta__label">Send Me a Royal Hug ♡</span>
+          <span class="cta__sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 09 · FINALE ══════════════ -->
+  <section class="scene scene--finale" id="scene-9" data-scene="9" aria-labelledby="s9-title" tabindex="-1" aria-hidden="true" inert>
+    <div class="scene__bleed" aria-hidden="true">
+      <span class="finale-floor"></span>
+      <span class="finale-halo"></span>
+      <span class="finale-bloom"></span>
+    </div>
+
+    <div class="scene__inner scene__inner--center">
+      <p class="eyebrow finale-eyebrow" data-reveal><span class="eyebrow__dot"></span>Chapter IX · Orbit</p>
+
+      <div class="finale-stage" id="finale-stage">
+        <div class="figure figure--princess" data-figure="princess">
+          <svg viewBox="0 0 140 240" focusable="false" aria-hidden="true">
+            <g class="figure__lines">
+              <path class="figure__crown" d="M52 34l7-16 9 11 10-11 7 16Z"/>
+              <circle class="figure__head" cx="69" cy="55" r="13"/>
+              <path class="figure__hair" d="M56 46c-9 12-10 38-4 58 2-19 3-35 8-42 5-6 13-6 18 0 5 7 6 23 8 42 6-20 5-46-4-58"/>
+              <path class="figure__body" d="M69 70c-11 0-19 18-22 42l-9 76c20 6 42 6 62 0l-9-76c-3-24-11-42-22-42Z"/>
+              <path class="figure__arm figure__arm--l" d="M50 96c-9 10-14 20-17 30"/>
+              <path class="figure__arm figure__arm--r" d="M88 96c9 10 14 20 17 30"/>
+              <path class="figure__hem" d="M40 188c18 5 40 5 58 0"/>
+            </g>
+            <g class="figure__glow">
+              <ellipse cx="69" cy="215" rx="34" ry="7"/>
+            </g>
+          </svg>
+          <span class="figure__tag">Princess</span>
+        </div>
+
+        <span class="finale-heart" aria-hidden="true"><i></i></span>
+
+        <div class="figure figure--companion" data-figure="companion">
+          <svg viewBox="0 0 140 240" focusable="false" aria-hidden="true">
+            <g class="figure__lines">
+              <circle class="figure__head" cx="72" cy="58" r="13"/>
+              <path class="figure__body" d="M72 72c-12 0-20 12-23 30l-6 56c18 7 40 7 58 0l-6-56c-3-18-11-30-23-30Z"/>
+              <path class="figure__arm figure__arm--l" d="M53 100c-10 8-16 18-19 28"/>
+              <path class="figure__arm figure__arm--r" d="M91 100c10 8 16 18 19 28"/>
+              <path class="figure__collar" d="M62 76c6 6 14 6 20 0"/>
+              <path class="figure__hem" d="M45 158c18 5 36 5 54 0"/>
+            </g>
+            <g class="figure__spark">
+              <path d="M84 100l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+            </g>
+            <g class="figure__glow">
+              <ellipse cx="72" cy="208" rx="30" ry="6"/>
+            </g>
+          </svg>
+          <span class="figure__tag">Piyush</span>
+        </div>
+
+        <span class="finale-burst" aria-hidden="true"></span>
+        <span class="finale-spark finale-spark--a" aria-hidden="true"></span>
+        <span class="finale-spark finale-spark--b" aria-hidden="true"></span>
+        <span class="finale-spark finale-spark--c" aria-hidden="true"></span>
+      </div>
+
+      <div class="finale-message" id="finale-message">
+        <h2 class="display display--md" id="s9-title" data-split>Royal Hug Delivered!</h2>
+        <p class="lede lede--center">You deserve all the happiness in the kingdom.</p>
+        <div class="actions actions--center">
+          <button class="cta" type="button" data-goto="1">
+            <span class="cta__label">Back to the Kingdom 💗</span>
+            <span class="cta__sheen" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="wipe" id="wipe" aria-hidden="true"><span class="wipe__light"></span><span class="wipe__veil"></span></div>
+
+<p class="sr-only" id="live-region" aria-live="polite"></p>
+
+<noscript>
+  <div class="noscript">This dream world is animated with JavaScript. Please enable it to walk through the nine chapters.</div>
+</noscript>
+
+<script src="js/content.js"></script>
+<script src="js/particle-engine.js"></script>
+<script src="js/animation-engine.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
